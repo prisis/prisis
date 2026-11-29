@@ -35,7 +35,7 @@
 
 #### 🔭 Latest releases I've contributed to
 
-- [anolilab/skills](https://github.com/anolilab/skills) ([ui@0.3.0](https://github.com/anolilab/skills/releases/tag/ui%400.3.0), today) - Skills for Real Engineers. Straight from my .agents directory.
+- [anolilab/skills](https://github.com/anolilab/skills) ([ui@0.3.1](https://github.com/anolilab/skills/releases/tag/ui%400.3.1), today) - Skills for Real Engineers. Straight from my .agents directory.
 - [visulima/visulima](https://github.com/visulima/visulima) ([@visulima/email-verifier@1.0.84](https://github.com/visulima/visulima/releases/tag/%40visulima/email-verifier%401.0.84), today) - Visulima provides robust, developer-focused tools and libraries to streamline your workflow. Let us handle the complexities so you can focus on building what truly matters.
 - [anolilab/workflows](https://github.com/anolilab/workflows) ([v26.0.12](https://github.com/anolilab/workflows/releases/tag/v26.0.12), 2 days ago) - Shared Github Actions for Node.js projects and Monorepos.
 - [visulima/packem](https://github.com/visulima/packem) ([@visulima/packem@4.0.6](https://github.com/visulima/packem/releases/tag/%40visulima/packem%404.0.6), 3 weeks ago) - A fast and modern bundler for Node.js and TypeScript.
