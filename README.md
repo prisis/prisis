@@ -19,11 +19,11 @@
 
 #### 👷 Check out what I'm currently working on
 
+- [anolilab/lunora](https://github.com/anolilab/lunora) - Type-safe, real-time backend with Vite, Rsbuild and Rspack support, deployed on Cloudflare Workers and Durable Objects. Auth, storage, scheduling and an MCP server for AI agents. Convex-style DX. (today)
+- [anolilab/neore](https://github.com/anolilab/neore) - A modern, feature-rich AI chat application built with React, TanStack Start, and a Lunora backend on Cloudflare Workers. Chat with multiple AI models, manage conversations with advanced tools, and enjoy a seamless real-time experience. (today)
 - [anolilab/semantic-release](https://github.com/anolilab/semantic-release) - A multi semantic release tool for monorepos. (1 day ago)
 - [anolilab/monorepo-template](https://github.com/anolilab/monorepo-template) - Provides a GitHub mono repository template for a Anolilab Node libraries, using GitHub actions. (1 day ago)
 - [anolilab/skills](https://github.com/anolilab/skills) - Skills for Real Engineers. Straight from my .agents directory. (2 days ago)
-- [anolilab/lunora](https://github.com/anolilab/lunora) - Type-safe, real-time backend with Vite, Rsbuild and Rspack support, deployed on Cloudflare Workers and Durable Objects. Auth, storage, scheduling and an MCP server for AI agents. Convex-style DX. (2 days ago)
-- [anolilab/neore](https://github.com/anolilab/neore) - A modern, feature-rich AI chat application built with React, TanStack Start, and a Lunora backend on Cloudflare Workers. Chat with multiple AI models, manage conversations with advanced tools, and enjoy a seamless real-time experience. (3 days ago)
 
 #### 🌱 My latest projects
 
@@ -35,7 +35,7 @@
 
 #### 🔭 Latest releases I've contributed to
 
-- [visulima/visulima](https://github.com/visulima/visulima) ([@visulima/email-verifier@1.0.88](https://github.com/visulima/visulima/releases/tag/%40visulima/email-verifier%401.0.88), 1 day ago) - Visulima provides robust, developer-focused tools and libraries to streamline your workflow. Let us handle the complexities so you can focus on building what truly matters.
+- [visulima/visulima](https://github.com/visulima/visulima) ([@visulima/email-verifier@1.0.89](https://github.com/visulima/visulima/releases/tag/%40visulima/email-verifier%401.0.89), today) - Visulima provides robust, developer-focused tools and libraries to streamline your workflow. Let us handle the complexities so you can focus on building what truly matters.
 - [anolilab/workflows](https://github.com/anolilab/workflows) ([v26.0.13](https://github.com/anolilab/workflows/releases/tag/v26.0.13), 1 day ago) - Shared Github Actions for Node.js projects and Monorepos.
 - [anolilab/skills](https://github.com/anolilab/skills) ([ui@0.3.1](https://github.com/anolilab/skills/releases/tag/ui%400.3.1), 5 days ago) - Skills for Real Engineers. Straight from my .agents directory.
 - [visulima/packem](https://github.com/visulima/packem) ([@visulima/packem@4.0.6](https://github.com/visulima/packem/releases/tag/%40visulima/packem%404.0.6), 3 weeks ago) - A fast and modern bundler for Node.js and TypeScript.
