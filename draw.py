@@ -230,11 +230,11 @@ for i, (key, repo, title, desc) in enumerate(PROJECTS):
 <text x="{cw-32}" y="{H-27}" class="lb" fill="{MUTED}" text-anchor="end">{esc(repo.upper())}</text>
 </svg>''')
 
-# ---- recent activity and releases: the repos I pushed to last, and the newest release among the repos I work on ----
+# ---- recent activity and releases: the repos I committed to last, and the newest release among the repos I work on ----
 repos = gql('''{ user(login:"%s"){
-  contributed: repositoriesContributedTo(first:50, privacy:PUBLIC, includeUserRepositories:true, orderBy:{field:PUSHED_AT, direction:DESC}, contributionTypes:[COMMIT, PULL_REQUEST]){
-    nodes{ nameWithOwner description pushedAt isFork latestRelease{ tagName publishedAt } } } } }''' % LOGIN)['user']['contributed']['nodes']
-repos = sorted((r for r in repos if not r['isFork'] and r['nameWithOwner'] != f'{LOGIN}/{LOGIN}'), key=lambda r: r['pushedAt'], reverse=True)
+  contributed: repositoriesContributedTo(first:50, privacy:PUBLIC, includeUserRepositories:true, contributionTypes:[COMMIT, PULL_REQUEST]){
+    nodes{ nameWithOwner isFork latestRelease{ tagName publishedAt } } } } }''' % LOGIN)['user']['contributed']['nodes']
+repos = [r for r in repos if not r['isFork']]
 when = lambda s: dt.datetime.fromisoformat(s.replace('Z', '+00:00')).date()
 def ago(d):
     n = (today - d).days
@@ -251,7 +251,7 @@ def ellipsize(text, size, width, weight=400):
 def ruled_list(name, label, title, rows, alt, tone='white'):
     """Eyebrow and title in the first column; one ruled row per item over the other two."""
     out, y = '', 24
-    for i, (head, sub, side, hot) in enumerate(rows):
+    for i, (head, sub, side) in enumerate(rows):
         rule = f'<path d="M400 {y+.5}H{W}" stroke="{RULE[tone]}"/>' if i else ''
         out += f'''<g class="in" style="animation-delay:{.05 + i*.04:.2f}s">{rule}
 <path d="M447 {y+24}h6l-5.2 16h-6z" fill="{LIME}"/>
@@ -270,16 +270,16 @@ def ruled_list(name, label, title, rows, alt, tone='white'):
 
 byrepo = gql('''{ user(login:"%s"){ contributionsCollection{ commitContributionsByRepository(maxRepositories:25){
   repository{ nameWithOwner description isPrivate isFork } contributions(first:1, orderBy:{field:OCCURRED_AT, direction:DESC}){ nodes{ occurredAt } } } } } }''' % LOGIN)['user']['contributionsCollection']['commitContributionsByRepository']
-active = sorted(({**c['repository'], 'pushedAt': c['contributions']['nodes'][0]['occurredAt']} for c in byrepo
+active = sorted(({**c['repository'], 'at': c['contributions']['nodes'][0]['occurredAt']} for c in byrepo
                  if not c['repository']['isPrivate'] and not c['repository']['isFork'] and c['repository']['nameWithOwner'] != f'{LOGIN}/{LOGIN}'),
-                key=lambda r: r['pushedAt'], reverse=True)[:5]
+                key=lambda r: r['at'], reverse=True)[:5]
 ruled_list('activity', 'Recent activity', 'Where I committed last',
-  [(r['nameWithOwner'], ellipsize(re.sub(r':[a-z0-9_+-]+:\s*', '', r['description'] or ''), 15, 680), ago(when(r['pushedAt'])), 0) for r in active],
-  'Recent activity: ' + '; '.join(f"{r['nameWithOwner']} ({ago(when(r['pushedAt']))})" for r in active) + '.')
+  [(r['nameWithOwner'], ellipsize(re.sub(r':[a-z0-9_+-]+:\s*', '', r['description'] or ''), 15, 680), ago(when(r['at']))) for r in active],
+  'Recent activity: ' + '; '.join(f"{r['nameWithOwner']} ({ago(when(r['at']))})" for r in active) + '.')
 
 released = sorted((r for r in repos if r['latestRelease']), key=lambda r: r['latestRelease']['publishedAt'], reverse=True)[:5]
 ruled_list('releases', 'Releases', 'Latest releases I worked on',
-  [(r['nameWithOwner'], r['latestRelease']['tagName'], ago(when(r['latestRelease']['publishedAt'])), 0) for r in released],
+  [(r['nameWithOwner'], r['latestRelease']['tagName'], ago(when(r['latestRelease']['publishedAt']))) for r in released],
   'Latest releases: ' + '; '.join(f"{r['nameWithOwner']} {r['latestRelease']['tagName']} ({ago(when(r['latestRelease']['publishedAt']))})" for r in released) + '.',
   tone='plain')
 

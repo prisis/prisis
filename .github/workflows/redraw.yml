@@ -30,7 +30,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PERSONAL_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
 
-
       - uses: "stefanzweifel/git-auto-commit-action@v5"
         with:
           commit_message: "Redraw profile cards"
