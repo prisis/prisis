@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Lunora, Visulima, packem and multi-semantic-release are free and maintained in my spare time. If your team ships with them, sponsoring me keeps them maintained. Feedback: open an issue, or mail d.bannert@anolilab.de.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 392" width="1200" height="392" role="img" aria-label="120+ npm packages, 1.4M+ downloads a week, one maintainer. Lunora, Visulima, packem and multi-semantic-release are open source and maintained in my spare time. From $25 a month, your company logo goes on anolilab.com/thanks; at $75, your issues get answered first. Sponsor on GitHub.">
 <style>
 /*FONTS*/
 text{font-family:'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
@@ -8,10 +8,12 @@ text{font-family:'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<rect width="1200" height="300" fill="#F5F5F5"/><rect x=".5" y=".5" width="1199" height="299" fill="none" stroke="#DDDDDD"/><path d="M400.5 0V300" stroke="#DDDDDD"/>
+<rect width="1200" height="392" fill="#F5F5F5"/><rect x=".5" y=".5" width="1199" height="391" fill="none" stroke="#DDDDDD"/><path d="M400.5 0V392" stroke="#DDDDDD"/>
 <g class="in "><path d="M45.2 45h6l-5.2 16h-6z" fill="#DFFF1B"/><path d="M55.2 45h6l-5.2 16h-6z" fill="#DFFF1B"/><path d="M65.2 45h6l-5.2 16h-6z" fill="#DFFF1B" opacity="0.5"/><text x="80" y="60" class="lb" fill="#0A0A0A">[ SPONSORS ]</text></g>
-<g class="in" style="animation-delay:.1s"><rect x="40" y="212" width="217" height="48" fill="#DFFF1B"/>
-<text x="64" y="241" font-size="13" font-weight="600" letter-spacing=".33" fill="#0A0A0A">SPONSOR ON GITHUB</text><path d="M223 241L233 231M226.0 231H233V234.0" stroke="#0A0A0A" stroke-width="1.6" fill="none" stroke-linecap="square"/></g>
-<text y="70" font-size="30" font-weight="600" letter-spacing="-.9" fill="#0A0A0A" class="in"><tspan x="440" dy="0">Lunora, Visulima, packem and</tspan><tspan x="440" dy="38">multi-semantic-release are free and maintained in</tspan><tspan x="440" dy="38">my spare time. If your team ships with them,</tspan><tspan x="440" dy="38">sponsoring me keeps them maintained.</tspan></text>
-<text y="234" font-size="16" fill="#525252" class="in" style="animation-delay:.05s"><tspan x="440" dy="0">Use one of my projects? Tell me what works and what doesn't. Open an issue, or mail</tspan><tspan x="440" dy="26">d.bannert@anolilab.de.</tspan></text>
+<text y="224" font-size="15" fill="#525252" class="in" style="animation-delay:.1s"><tspan x="40" dy="0">Not ready to sponsor? Tell me what works</tspan><tspan x="40" dy="24">and what doesn't in an issue, or mail</tspan><tspan x="40" dy="24">d.bannert@anolilab.de.</tspan></text>
+<g class="in" style="animation-delay:.1s"><rect x="40" y="304" width="217" height="48" fill="#DFFF1B"/>
+<text x="64" y="333" font-size="13" font-weight="600" letter-spacing=".33" fill="#0A0A0A">SPONSOR ON GITHUB</text><path d="M223 333L233 323M226.0 323H233V326.0" stroke="#0A0A0A" stroke-width="1.6" fill="none" stroke-linecap="square"/></g>
+<text y="104" font-size="40" font-weight="600" letter-spacing="-1.6" fill="#0A0A0A" class="in"><tspan x="440" dy="0">120+ npm packages, 1.4M+</tspan><tspan x="440" dy="46">downloads a week, one maintainer.</tspan></text>
+<text y="202" font-size="18" fill="#525252" class="in" style="animation-delay:.05s"><tspan x="440" dy="0">Lunora, Visulima, packem and multi-semantic-release are open source, and I maintain</tspan><tspan x="440" dy="30">them in my spare time. If your team ships with them, a sponsorship pays for the hours</tspan><tspan x="440" dy="30">behind bug fixes, releases and issue replies.</tspan></text>
+<text y="306" font-size="18" font-weight="600" fill="#0A0A0A" class="in" style="animation-delay:.1s"><tspan x="440" dy="0">From $25 a month, your company logo goes on anolilab.com/thanks. At $75, your</tspan><tspan x="440" dy="30">issues get answered first.</tspan></text>
 </svg>

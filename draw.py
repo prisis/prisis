@@ -114,14 +114,14 @@ name_w = tw('Daniel.', 120, 600, -.04)
 write('hero', HEAD.format(w=W, h=H, a="Hi, I'm Daniel. Full-stack and AI engineer from Germany, founder of Anolilab. I build web and AI products, and the open-source tools other developers ship with.", css='') +
   frame(H, 'white') + f'''
 <clipPath id="c3"><rect x="801" y="1" width="398" height="{H-2}"/></clipPath>
-<g clip-path="url(#c3)" class="in" style="animation-delay:.15s"><g transform="translate(838,-150) scale(.62)">{band('prisis')}</g></g>
+<g clip-path="url(#c3)" class="in" style="animation-delay:.15s"><g transform="translate(838,-190) scale(.62)">{band('prisis')}</g></g>
 {eyebrow(40, 64, 'Anolilab — Daniel Bannert')}
-<text y="{H - 40 - 30 * (len(intro) - 1) - 64}" font-size="18" fill="{MUTED}" class="in" style="animation-delay:.1s">{il}</text>
-<text x="40" y="{H - 40}" class="lb in" fill="{INK}" style="animation-delay:.15s">160+ NPM PACKAGES · 3M+ DOWNLOADS A MONTH</text>
+<text y="{H - 40 - 30 * (len(intro) - 1) - 86}" font-size="18" fill="{MUTED}" class="in" style="animation-delay:.1s">{il}</text>
+<text y="{H - 62}" class="lb in" fill="{INK}" style="animation-delay:.15s"><tspan x="40">120+ NPM PACKAGES</tspan><tspan x="40" dy="22">1.4M+ DOWNLOADS A WEEK</tspan></text>
 <g class="in" style="animation-delay:.05s">
-<text x="440" y="{H - 150}" font-size="120" font-weight="600" letter-spacing="-4.8" fill="{INK}">Hi, I'm</text>
-<rect x="432" y="{H - 132}" width="{name_w + 22:.0f}" height="108" fill="{LIME}"/>
-<text x="440" y="{H - 40}" font-size="120" font-weight="600" letter-spacing="-4.8" fill="{ON_LIME}">Daniel.</text>
+<text x="{W - 40}" y="{H - 150}" font-size="120" font-weight="600" letter-spacing="-4.8" fill="{INK}" text-anchor="end">Hi, I'm</text>
+<rect x="{W - 40 - name_w - 8:.0f}" y="{H - 132}" width="{name_w + 22:.0f}" height="108" fill="{LIME}"/>
+<text x="{W - 40}" y="{H - 40}" font-size="120" font-weight="600" letter-spacing="-4.8" fill="{ON_LIME}" text-anchor="end">Daniel.</text>
 </g>
 </svg>''')
 
@@ -298,17 +298,26 @@ ruled_list('releases', 'Releases', 'Latest releases I worked on',
   'Latest releases: ' + '; '.join(f"{r['nameWithOwner']} {r['latestRelease']['tagName']} ({ago(when(r['latestRelease']['publishedAt']))})" for r in released) + '.',
   tone='plain')
 
-# ---- sponsors: plain band, the ask in the title, the lime button and the feedback line in the first column ----
-H = 300
+# ---- sponsors: plain band; the scale in the title, what a sponsorship pays for and gets below it, the button in the first column ----
 btn = 'SPONSOR ON GITHUB'
 bw = int(tw(btn, 13, 600, .025) + 48 + 22)
-fb = wrap('Use one of my projects? Tell me what works and what doesn\'t. Open an issue, or mail d.bannert@anolilab.de.', 16, 640)
-write('sponsors', HEAD.format(w=W, h=H, a='Lunora, Visulima, packem and multi-semantic-release are free and maintained in my spare time. If your team ships with them, sponsoring me keeps them maintained. Feedback: open an issue, or mail d.bannert@anolilab.de.', css='') + frame(H, 'plain', first_only=True) + f'''
+title = wrap('120+ npm packages, 1.4M+ downloads a week, one maintainer.', 40, 720, 600)
+body = wrap('Lunora, Visulima, packem and multi-semantic-release are open source, and I maintain them in my spare time. '
+            'If your team ships with them, a sponsorship pays for the hours behind bug fixes, releases and issue replies.', 18, 720)
+perks = wrap('From $25 a month, your company logo goes on anolilab.com/thanks. At $75, your issues get answered first.', 18, 720, 600)
+fb = wrap("Not ready to sponsor? Tell me what works and what doesn't in an issue, or mail d.bannert@anolilab.de.", 15, 320)
+lines = lambda ls, x, step: ''.join(f'<tspan x="{x}" dy="{0 if j == 0 else step}">{esc(l)}</tspan>' for j, l in enumerate(ls))
+by = 104 + 46 * (len(title) - 1) + 52
+py = by + 30 * (len(body) - 1) + 44
+H = max(py + 30 * (len(perks) - 1) + 56, 360)
+write('sponsors', HEAD.format(w=W, h=H, a="120+ npm packages, 1.4M+ downloads a week, one maintainer. Lunora, Visulima, packem and multi-semantic-release are open source and maintained in my spare time. From $25 a month, your company logo goes on anolilab.com/thanks; at $75, your issues get answered first. Sponsor on GitHub.", css='') + frame(H, 'plain', first_only=True) + f'''
 {eyebrow(40, 60, 'Sponsors')}
+<text y="{H - 88 - 32 - 24 * (len(fb) - 1)}" font-size="15" fill="{MUTED}" class="in" style="animation-delay:.1s">{lines(fb, 40, 24)}</text>
 <g class="in" style="animation-delay:.1s"><rect x="40" y="{H-88}" width="{bw}" height="48" fill="{LIME}"/>
 <text x="64" y="{H-59}" font-size="13" font-weight="600" letter-spacing=".33" fill="{ON_LIME}">{btn}</text>{arrow(40 + bw - 34, H-59, 10, ON_LIME)}</g>
-<text y="70" font-size="30" font-weight="600" letter-spacing="-.9" fill="{INK}" class="in">{''.join(f'<tspan x="440" dy="{0 if j == 0 else 38}">{esc(l)}</tspan>' for j, l in enumerate(wrap('Lunora, Visulima, packem and multi-semantic-release are free and maintained in my spare time. If your team ships with them, sponsoring me keeps them maintained.', 30, 720, 600)))}</text>
-<text y="{H - 40 - 26 * (len(fb) - 1)}" font-size="16" fill="{MUTED}" class="in" style="animation-delay:.05s">{''.join(f'<tspan x="440" dy="{0 if j == 0 else 26}">{esc(l)}</tspan>' for j, l in enumerate(fb))}</text>
+<text y="104" font-size="40" font-weight="600" letter-spacing="-1.6" fill="{INK}" class="in">{lines(title, 440, 46)}</text>
+<text y="{by}" font-size="18" fill="{MUTED}" class="in" style="animation-delay:.05s">{lines(body, 440, 30)}</text>
+<text y="{py}" font-size="18" font-weight="600" fill="{INK}" class="in" style="animation-delay:.1s">{lines(perks, 440, 30)}</text>
 </svg>''')
 
 # ---- now: what I'm on, as ruled rows over the second and third column ----

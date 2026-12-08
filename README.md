@@ -19,6 +19,6 @@
 
 <a href="https://github.com/prisis?tab=repositories&sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/activity-dark.svg"><img src="img/activity.svg" width="100%" alt="Recent activity: the repositories I pushed to last"></picture></a>
 <a href="https://github.com/prisis?tab=repositories&sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/releases-dark.svg"><img src="img/releases.svg" width="100%" alt="The latest releases of repositories I work on"></picture></a>
-<a href="https://github.com/sponsors/prisis"><picture><source media="(prefers-color-scheme: dark)" srcset="img/sponsors-dark.svg"><img src="img/sponsors.svg" width="100%" alt="Lunora, Visulima, packem and multi-semantic-release are free and maintained in my spare time. Sponsoring me keeps them maintained. Feedback: open an issue, or mail d.bannert@anolilab.de."></picture></a>
+<a href="https://github.com/sponsors/prisis"><picture><source media="(prefers-color-scheme: dark)" srcset="img/sponsors-dark.svg"><img src="img/sponsors.svg" width="100%" alt="120+ npm packages, 1.4M+ downloads a week, one maintainer. Sponsoring keeps Lunora, Visulima, packem and multi-semantic-release maintained. From $25 a month your company logo goes on anolilab.com/thanks; at $75 your issues get answered first."></picture></a>
 
 <p align="center"><sub>Drawn in the <a href="https://anolilab.com">anolilab.com</a> style · redrawn by a GitHub Action · <a href="mailto:d.bannert@anolilab.de">d.bannert@anolilab.de</a></sub></p>
