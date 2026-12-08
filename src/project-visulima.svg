@@ -9,7 +9,7 @@ text{font-family:'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 
-<rect width="400" height="300" fill="#FFFFFF"/><path d="M401 .5H.5V299.5H400" fill="none" stroke="#DDDDDD"/>
+<rect width="400" height="300" fill="#FFFFFF"/><path d="M400 .5H.5V299.5H400" fill="none" stroke="#DDDDDD"/>
 <text x="32" y="52" class="lb" fill="#525252">[ 02 ]</text><path d="M354 52L368 38M358.2 38H368V42.2" stroke="#0A0A0A" stroke-width="2.0" fill="none" stroke-linecap="square"/>
 <text x="32" y="112" font-size="34" font-weight="600" letter-spacing="-1.0" fill="#0A0A0A">Visulima</text>
 <text y="150" font-size="16" fill="#525252"><tspan x="32" dy="0">60+ TypeScript packages for Node.js, incl.</tspan><tspan x="32" dy="25">packem (bundler) and vis-mcp (MCP server</tspan><tspan x="32" dy="25">for coding agents).</tspan></text>

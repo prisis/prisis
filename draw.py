@@ -235,7 +235,7 @@ for i, (key, repo, title, desc) in enumerate(PROJECTS):
     n = stars[key]['stargazerCount']
     tsz = 34 if tw(title, 34, 600) < cw - 64 else 26
     write(f'project-{key}', HEAD.format(w=cw, h=H, a=f'{title}: {desc} {n} stars on GitHub.', css='') + f'''
-<rect width="{cw}" height="{H}" fill="{WHITE}"/><path d="M{cw if i == len(PROJECTS) - 1 else cw + 1} .5H.5V{H-.5}H{cw}" fill="none" stroke="{RULE['plain']}"/>{f'<path d="M{cw-.5} 0V{H}" stroke="{RULE["plain"]}"/>' if i == len(PROJECTS) - 1 else ''}
+<rect width="{cw}" height="{H}" fill="{WHITE}"/><path d="M{cw} .5H.5V{H-.5}H{cw}{f'M{cw-.5} 0V{H}' if i == len(PROJECTS) - 1 else ''}" fill="none" stroke="{RULE['plain']}"/>
 <text x="32" y="52" class="lb" fill="{MUTED}">[ 0{i+1} ]</text>{arrow(cw - 46, 52, 14, INK)}
 <text x="32" y="112" font-size="{tsz}" font-weight="600" letter-spacing="{-tsz*.03:.1f}" fill="{INK}">{esc(title)}</text>
 <text y="150" font-size="16" fill="{MUTED}">{dl}</text>
