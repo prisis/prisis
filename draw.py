@@ -326,6 +326,24 @@ def card_sponsors():
 <text y="{by}" font-size="18" fill="{MUTED}" class="in" style="animation-delay:.05s">{tspans(body, 440, 30)}</text>
 <text y="{py}" font-size="18" font-weight="600" fill="{INK}" class="in" style="animation-delay:.1s">{tspans(perks, 440, 30)}</text>''', 'https://github.com/sponsors/prisis')
 
+def card_sponsor_banner():
+    """The banner on github.com/sponsors/prisis; not part of the README."""
+    H = 460
+    title = ['120+ npm packages,', '1.4M+ downloads a week,', 'one maintainer.']
+    last_w = tw(title[-1], 64, 600, -.04)
+    return card('sponsor-banner', W, H, '120+ npm packages, 1.4M+ downloads a week, one maintainer: Daniel Bannert, full-stack and AI engineer from Germany.',
+        frame(H, 'white') + f'''
+<clipPath id="c3"><rect x="801" y="1" width="398" height="{H-2}"/></clipPath>
+<g clip-path="url(#c3)" class="in" style="animation-delay:.15s"><g transform="translate(838,-250) scale(.62)">{band('prisis-sponsors')}</g></g>
+{eyebrow(40, 64, 'GitHub Sponsors')}
+<text x="40" y="{H - 66}" font-size="24" font-weight="600" letter-spacing="-.5" fill="{INK}" class="in" style="animation-delay:.1s">Daniel Bannert</text>
+<text x="40" y="{H - 40}" font-size="16" fill="{MUTED}" class="in" style="animation-delay:.1s">Full-stack &amp; AI engineer from Germany</text>
+<g class="in" style="animation-delay:.05s">
+<rect x="432" y="{H - 40 - 56}" width="{last_w + 4:.0f}" height="74" fill="{LIME}"/>
+<text y="{H - 40 - 2 * 72}" font-size="64" font-weight="600" letter-spacing="-2.6" fill="{INK}">{tspans(title[:2], 440, 72)}</text>
+<text x="440" y="{H - 40}" font-size="64" font-weight="600" letter-spacing="-2.6" fill="{ON_LIME}">{esc(title[-1])}</text>
+</g>''')
+
 def card_now():
     rows, y = '', 104
     for i, t in enumerate(NOW):
@@ -413,7 +431,7 @@ def readme(c):
 def main():
     d = Data(fetch())
     cards = [card_hero(), *card_buttons(), card_stats(d), card_heatmap(d), card_months(d), card_now(), card_callout(),
-             card_activity(d), card_releases(d), *card_projects(d), card_sponsors()]
+             card_activity(d), card_releases(d), *card_projects(d), card_sponsors(), card_sponsor_banner()]
     # Everything is drawn before anything is written, so a failed fetch or card leaves img/ and README.md as they were.
     files = {}
     for card in cards:
