@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Hi, I'm Daniel. Full-stack and AI engineer from Germany, founder of Anolilab. I build web and AI products, and the open-source tools other developers ship with.">
+<style>
+/*FONTS*/
+text{font-family:'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.lb{font-size:14px;font-weight:600;letter-spacing:.35px}
+.in{animation:in .3s cubic-bezier(.2,0,0,1) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="480" fill="#FFFFFF"/><rect x=".5" y=".5" width="1199" height="479" fill="none" stroke="#E6E6E6"/><path d="M400.5 0V480M800.5 0V480" stroke="#E6E6E6"/>
+<clipPath id="c3"><rect x="801" y="1" width="398" height="478"/></clipPath>
+<g clip-path="url(#c3)" class="in" style="animation-delay:.15s"><g transform="translate(838,-150) scale(.62)"><path d="M77 -20h10l-17 52h-10zM317 -20h10l-17 52h-10zM73 50h10l-17 52h-10zM103 50h10l-17 52h-10zM133 50h10l-17 52h-10zM343 50h10l-17 52h-10zM403 50h10l-17 52h-10zM189 120h10l-17 52h-10zM399 120h10l-17 52h-10zM429 120h10l-17 52h-10zM215 190h10l-17 52h-10zM425 190h10l-17 52h-10zM485 190h10l-17 52h-10zM211 260h10l-17 52h-10zM271 260h10l-17 52h-10zM481 260h10l-17 52h-10zM511 260h10l-17 52h-10zM267 330h10l-17 52h-10zM297 330h10l-17 52h-10zM537 330h10l-17 52h-10zM293 400h10l-17 52h-10zM353 400h10l-17 52h-10zM563 400h10l-17 52h-10zM409 470h10l-17 52h-10zM435 540h10l-17 52h-10z" fill="#DFFF1B" opacity=".45"/><path d="M107 -20h10l-17 52h-10zM137 -20h10l-17 52h-10zM167 -20h10l-17 52h-10zM197 -20h10l-17 52h-10zM227 -20h10l-17 52h-10zM257 -20h10l-17 52h-10zM287 -20h10l-17 52h-10zM163 50h10l-17 52h-10zM193 50h10l-17 52h-10zM223 50h10l-17 52h-10zM283 50h10l-17 52h-10zM313 50h10l-17 52h-10zM219 120h10l-17 52h-10zM249 120h10l-17 52h-10zM279 120h10l-17 52h-10zM339 120h10l-17 52h-10zM369 120h10l-17 52h-10zM245 190h10l-17 52h-10zM275 190h10l-17 52h-10zM335 190h10l-17 52h-10zM365 190h10l-17 52h-10zM395 190h10l-17 52h-10zM301 260h10l-17 52h-10zM331 260h10l-17 52h-10zM361 260h10l-17 52h-10zM391 260h10l-17 52h-10zM421 260h10l-17 52h-10zM451 260h10l-17 52h-10zM327 330h10l-17 52h-10zM357 330h10l-17 52h-10zM387 330h10l-17 52h-10zM417 330h10l-17 52h-10zM447 330h10l-17 52h-10zM477 330h10l-17 52h-10zM507 330h10l-17 52h-10zM413 400h10l-17 52h-10zM443 400h10l-17 52h-10zM473 400h10l-17 52h-10zM503 400h10l-17 52h-10zM533 400h10l-17 52h-10zM469 470h10l-17 52h-10zM499 470h10l-17 52h-10zM529 470h10l-17 52h-10zM589 470h10l-17 52h-10zM465 540h10l-17 52h-10zM525 540h10l-17 52h-10zM555 540h10l-17 52h-10zM585 540h10l-17 52h-10zM615 540h10l-17 52h-10z" fill="#DFFF1B"/><path d="M347 -20h10l-17 52h-10zM159 120h10l-17 52h-10zM455 190h10l-17 52h-10z" fill="#0A0A0A" opacity=".45"/><path d="M253 50h10l-17 52h-10zM309 120h10l-17 52h-10zM305 190h10l-17 52h-10zM383 400h10l-17 52h-10zM439 470h10l-17 52h-10zM559 470h10l-17 52h-10zM495 540h10l-17 52h-10z" fill="#0A0A0A"/></g></g>
+<g class="in "><path d="M45.2 49h6l-5.2 16h-6z" fill="#DFFF1B"/><path d="M55.2 49h6l-5.2 16h-6z" fill="#DFFF1B"/><path d="M65.2 49h6l-5.2 16h-6z" fill="#DFFF1B" opacity="0.5"/><text x="80" y="64" class="lb" fill="#0A0A0A">[ ANOLILAB — DANIEL BANNERT ]</text></g>
+<text y="286" font-size="18" fill="#525252" class="in" style="animation-delay:.1s"><tspan x="40" dy="0">Full-stack &amp; AI engineer from</tspan><tspan x="40" dy="30">Germany. I build web and AI products,</tspan><tspan x="40" dy="30">and the open-source tools other</tspan><tspan x="40" dy="30">developers ship with.</tspan></text>
+<text x="40" y="440" class="lb in" fill="#0A0A0A" style="animation-delay:.15s">160+ NPM PACKAGES · 3M+ DOWNLOADS A MONTH</text>
+<g class="in" style="animation-delay:.05s">
+<text x="440" y="330" font-size="120" font-weight="600" letter-spacing="-4.8" fill="#0A0A0A">Hi, I'm</text>
+<rect x="432" y="348" width="377" height="108" fill="#DFFF1B"/>
+<text x="440" y="440" font-size="120" font-weight="600" letter-spacing="-4.8" fill="#0A0A0A">Daniel.</text>
+</g>
+</svg>
