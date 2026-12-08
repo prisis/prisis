@@ -3,7 +3,7 @@ name: "Redraw profile cards"
 on:
   push:
     branches: ["main"]
-    paths-ignore: ["img/**", "src/**"]
+    paths-ignore: ["img/**", "README.md"]
   schedule:
     - cron: "0 */1 * * *"
   workflow_dispatch:
@@ -25,16 +25,16 @@ jobs:
 
       - name: "Draw the cards"
         run: |
-          pip install fonttools brotli
-          python draw.py && python build.py
+          pip install -r requirements.txt
+          python draw.py
         env:
           GH_TOKEN: ${{ secrets.PERSONAL_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
 
-      - uses: "stefanzweifel/git-auto-commit-action@v5"
+      - uses: "stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403" # v5.2.0
         with:
           commit_message: "Redraw profile cards"
           branch: "main"
-          file_pattern: "img/*.svg src/*.svg"
+          file_pattern: "img/*.svg README.md"
           commit_user_name: "github-actions[bot]"
           commit_user_email: "41898282+github-actions[bot]@users.noreply.github.com"
           commit_author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
