@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="Now: Lunora, a type-safe, real-time backend on your own Cloudflare account. Visulima, 60+ TypeScript packages for Node.js. vis, Rust-backed tooling: task runner, MCP server, secret scanner, terminal UI. Neore, an AI chat app on React, TanStack Start and Lunora. Lanthari, website checks with history and alerts. Web and AI products for startups at Anolilab.">
+<style>
+/*FONTS*/
+text{font-family:'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.lb{font-size:14px;font-weight:600;letter-spacing:.35px}
+.in{animation:in .3s cubic-bezier(.2,0,0,1) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="540" fill="#141414"/><rect x=".5" y=".5" width="1199" height="539" fill="none" stroke="#2A2A2A"/><path d="M400.5 0V540" stroke="#2A2A2A"/>
+<g class="in "><path d="M45.2 45h6l-5.2 16h-6z" fill="#DFFF1B"/><path d="M55.2 45h6l-5.2 16h-6z" fill="#DFFF1B"/><path d="M65.2 45h6l-5.2 16h-6z" fill="#DFFF1B" opacity="0.5"/><text x="80" y="60" class="lb" fill="#F5F5F5">[ NOW ]</text></g>
+<text x="440" y="70" font-size="40" font-weight="600" letter-spacing="-1.6" fill="#F5F5F5" class="in">What I'm building</text>
+<text x="40" y="500" font-size="14" fill="#A3A3A3">Open source and client work</text>
+<g class="in" style="animation-delay:0.05s"><path d="M400 104.5H1200" stroke="#2A2A2A"/>
+<path d="M447 132h6l-5.2 16h-6z" fill="#DFFF1B"/><text x="472" y="147" font-size="19" fill="#F5F5F5">Lunora, a type-safe, real-time backend on your own Cloudflare account</text></g><g class="in" style="animation-delay:0.10s"><path d="M400 170.5H1200" stroke="#2A2A2A"/>
+<path d="M447 198h6l-5.2 16h-6z" fill="#DFFF1B"/><text x="472" y="213" font-size="19" fill="#F5F5F5">Visulima, 60+ TypeScript packages for Node.js</text></g><g class="in" style="animation-delay:0.15s"><path d="M400 236.5H1200" stroke="#2A2A2A"/>
+<path d="M447 264h6l-5.2 16h-6z" fill="#DFFF1B"/><text x="472" y="279" font-size="19" fill="#F5F5F5">vis, Rust-backed tooling: task runner, MCP server, secret scanner, terminal UI</text></g><g class="in" style="animation-delay:0.20s"><path d="M400 302.5H1200" stroke="#2A2A2A"/>
+<path d="M447 330h6l-5.2 16h-6z" fill="#DFFF1B"/><text x="472" y="345" font-size="19" fill="#F5F5F5">Neore, an AI chat app on React, TanStack Start and Lunora</text></g><g class="in" style="animation-delay:0.25s"><path d="M400 368.5H1200" stroke="#2A2A2A"/>
+<path d="M447 396h6l-5.2 16h-6z" fill="#DFFF1B"/><text x="472" y="411" font-size="19" fill="#F5F5F5">Lanthari, website checks with history and alerts</text></g><g class="in" style="animation-delay:0.30s"><path d="M400 434.5H1200" stroke="#2A2A2A"/>
+<path d="M447 462h6l-5.2 16h-6z" fill="#DFFF1B"/><text x="472" y="477" font-size="19" fill="#F5F5F5">Web and AI products for startups at Anolilab</text></g>
+</svg>

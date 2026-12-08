@@ -8,8 +8,19 @@ from fontTools.ttLib import TTFont
 
 LOGIN = 'prisis'
 W = 1200
-LIME, INK, BLACK, PAPER, WHITE, MUTED = '#DFFF1B', '#0A0A0A', '#000000', '#F5F5F5', '#FFFFFF', '#525252'
-RULE = {'plain': '#DDDDDD', 'white': '#E6E6E6', 'black': '#262626'}
+# Every card is drawn once with colour tokens and written twice, light and dark; the README picks one with <picture>.
+# The dark theme swaps the bands (paper and white go dark, the black band goes white); text on lime stays near-black.
+THEMES = {
+    '': {'lime': '#DFFF1B', 'on-lime': '#0A0A0A', 'ink': '#0A0A0A', 'muted': '#525252', 'paper': '#F5F5F5', 'surface': '#FFFFFF',
+         'inverse': '#000000', 'on-inverse': '#FFFFFF', 'rule-plain': '#DDDDDD', 'rule-white': '#E6E6E6', 'rule-black': '#262626',
+         'heat1': '#F0FAB0', 'heat1-fg': '#525252', 'heat2': '#E8FF66', 'heat2-fg': '#0A0A0A', 'heat4': '#0A0A0A', 'heat4-fg': '#DFFF1B'},
+    '-dark': {'lime': '#DFFF1B', 'on-lime': '#0A0A0A', 'ink': '#F5F5F5', 'muted': '#A3A3A3', 'paper': '#0A0A0A', 'surface': '#141414',
+              'inverse': '#FFFFFF', 'on-inverse': '#0A0A0A', 'rule-plain': '#262626', 'rule-white': '#2A2A2A', 'rule-black': '#E6E6E6',
+              'heat1': '#2A3105', 'heat1-fg': '#C9D88C', 'heat2': '#5C6B0A', 'heat2-fg': '#F5F5F5', 'heat4': '#F5F5F5', 'heat4-fg': '#0A0A0A'},
+}
+tok = lambda name: f'@{name}@'
+LIME, ON_LIME, INK, MUTED, PAPER, WHITE, BLACK, ON_BLACK = map(tok, ['lime', 'on-lime', 'ink', 'muted', 'paper', 'surface', 'inverse', 'on-inverse'])
+RULE = {'plain': tok('rule-plain'), 'white': tok('rule-white'), 'black': tok('rule-black')}
 BG = {'plain': PAPER, 'white': WHITE, 'black': BLACK}
 
 # Text widths from the font itself, so buttons and wrapped lines fit. hmtx holds the default (400) instance; 600 runs wider.
@@ -66,7 +77,11 @@ def arrow(x, y, size, fill):
     s = size
     return f'<path d="M{x} {y}L{x+s} {y-s}M{x+s*.3:.1f} {y-s}H{x+s}V{y-s*.7:.1f}" stroke="{fill}" stroke-width="{max(1.6, s/7):.1f}" fill="none" stroke-linecap="square"/>'
 
-def write(name, svg): open(f'src/{name}.svg', 'w').write(svg)
+def write(name, svg):
+    for suffix, colours in THEMES.items():
+        out = svg
+        for key, value in colours.items(): out = out.replace(tok(key), value)
+        open(f'src/{name}{suffix}.svg', 'w').write(out)
 
 # ---- the logo bars band, from src/lib/brand-bars.ts on anolilab.com ----
 MOD = 2147483647
@@ -106,7 +121,7 @@ write('hero', HEAD.format(w=W, h=H, a="Hi, I'm Daniel. Full-stack and AI enginee
 <g class="in" style="animation-delay:.05s">
 <text x="440" y="{H - 150}" font-size="120" font-weight="600" letter-spacing="-4.8" fill="{INK}">Hi, I'm</text>
 <rect x="432" y="{H - 132}" width="{name_w + 22:.0f}" height="108" fill="{LIME}"/>
-<text x="440" y="{H - 40}" font-size="120" font-weight="600" letter-spacing="-4.8" fill="{INK}">Daniel.</text>
+<text x="440" y="{H - 40}" font-size="120" font-weight="600" letter-spacing="-4.8" fill="{ON_LIME}">Daniel.</text>
 </g>
 </svg>''')
 
@@ -114,7 +129,7 @@ write('hero', HEAD.format(w=W, h=H, a="Hi, I'm Daniel. Full-stack and AI enginee
 for name, label, hot in [('btn-site', 'anolilab.com', 1), ('btn-linkedin', 'LinkedIn', 0), ('btn-x', 'X @_prisis_', 0), ('btn-sponsor', 'Sponsor', 0)]:
     t = label.upper()
     bw = int(tw(t, 13, 600, .025) + 48 + 22)
-    fg, bg = (INK, LIME) if hot else (WHITE, BLACK)
+    fg, bg = (ON_LIME, LIME) if hot else (ON_BLACK, BLACK)
     write(name, HEAD.format(w=bw, h=48, a=label, css='') + f'''<rect width="{bw}" height="48" fill="{bg}"/>
 <text x="24" y="29" font-size="13" font-weight="600" letter-spacing=".33" fill="{fg}">{esc(t)}</text>{arrow(bw - 34, 29, 10, fg)}
 </svg>''')
@@ -145,8 +160,8 @@ tiles = [(fmt(cal['totalContributions']), 'contributions in the last year', 1),
 ts = ''
 for i, (big, small, hot) in enumerate(tiles):
     ts += f'''<g class="in" style="animation-delay:{.05 + i*.05:.2f}s"><rect x="{i*400 + 1}" y="104" width="{399 if i < 2 else 398}" height="{H-105}" fill="{LIME if hot else WHITE}"/>
-<text x="{i*400 + 40}" y="232" font-size="88" font-weight="600" letter-spacing="-3.5" fill="{INK}">{big}</text>
-<text x="{i*400 + 40}" y="{H-40}" font-size="16" fill="{INK if hot else MUTED}">{esc(small)}</text></g>'''
+<text x="{i*400 + 40}" y="232" font-size="88" font-weight="600" letter-spacing="-3.5" fill="{ON_LIME if hot else INK}">{big}</text>
+<text x="{i*400 + 40}" y="{H-40}" font-size="16" fill="{ON_LIME if hot else MUTED}">{esc(small)}</text></g>'''
 write('stats', HEAD.format(w=W, h=H, a=f"On GitHub: {tiles[0][0]} contributions in the last year, {tiles[1][0]} in my busiest month, {tiles[2][0]} on my busiest day.", css='') +
   frame(H, 'plain') + f'''
 <path d="M0 104.5H{W}" stroke="{RULE['plain']}"/>
@@ -160,7 +175,7 @@ write('stats', HEAD.format(w=W, h=H, a=f"On GitHub: {tiles[0][0]} contributions 
 last = weeks[-26:]
 vals = sorted(n for w_ in last for _, n in w_ if n)
 cut = [vals[min(len(vals) - 1, int(len(vals) * f))] for f in (.25, .5, .75)] if vals else [1, 2, 3]
-SHADES = [('#F0FAB0', MUTED), ('#E8FF66', INK), (LIME, INK), (INK, LIME)]
+SHADES = [(tok('heat1'), tok('heat1-fg')), (tok('heat2'), tok('heat2-fg')), (LIME, ON_LIME), (tok('heat4'), tok('heat4-fg'))]
 def shade(n):
     if not n: return PAPER, None
     return SHADES[sum(n > c for c in cut)]
@@ -225,7 +240,7 @@ for i, (key, repo, title, desc) in enumerate(PROJECTS):
 <text x="32" y="112" font-size="{tsz}" font-weight="600" letter-spacing="{-tsz*.03:.1f}" fill="{INK}">{esc(title)}</text>
 <text y="150" font-size="16" fill="{MUTED}">{dl}</text>
 <path d="M0 {H-64.5}H{cw}" stroke="{RULE['white']}"/>
-<g transform="translate(32,{H-41})"><path d="{STAR}" fill="{LIME}" stroke="{INK}" stroke-width="1.2" stroke-linejoin="round"/></g>
+<g transform="translate(32,{H-41})"><path d="{STAR}" fill="{LIME}" stroke="{ON_LIME}" stroke-width="1.2" stroke-linejoin="round"/></g>
 <text x="58" y="{H-27}" font-size="15" font-weight="600" fill="{INK}">{fmt(n)} stars</text>
 <text x="{cw-32}" y="{H-27}" class="lb" fill="{MUTED}" text-anchor="end">{esc(repo.upper())}</text>
 </svg>''')
@@ -291,7 +306,7 @@ fb = wrap('Use one of my projects? Tell me what works and what doesn\'t. Open an
 write('sponsors', HEAD.format(w=W, h=H, a='Lunora, Visulima, packem and multi-semantic-release are free and maintained in my spare time. If your team ships with them, sponsoring me keeps them maintained. Feedback: open an issue, or mail d.bannert@anolilab.de.', css='') + frame(H, 'plain', first_only=True) + f'''
 {eyebrow(40, 60, 'Sponsors')}
 <g class="in" style="animation-delay:.1s"><rect x="40" y="{H-88}" width="{bw}" height="48" fill="{LIME}"/>
-<text x="64" y="{H-59}" font-size="13" font-weight="600" letter-spacing=".33" fill="{INK}">{btn}</text>{arrow(40 + bw - 34, H-59, 10, INK)}</g>
+<text x="64" y="{H-59}" font-size="13" font-weight="600" letter-spacing=".33" fill="{ON_LIME}">{btn}</text>{arrow(40 + bw - 34, H-59, 10, ON_LIME)}</g>
 <text y="70" font-size="30" font-weight="600" letter-spacing="-.9" fill="{INK}" class="in">{''.join(f'<tspan x="440" dy="{0 if j == 0 else 38}">{esc(l)}</tspan>' for j, l in enumerate(wrap('Lunora, Visulima, packem and multi-semantic-release are free and maintained in my spare time. If your team ships with them, sponsoring me keeps them maintained.', 30, 720, 600)))}</text>
 <text y="{H - 40 - 26 * (len(fb) - 1)}" font-size="16" fill="{MUTED}" class="in" style="animation-delay:.05s">{''.join(f'<tspan x="440" dy="{0 if j == 0 else 26}">{esc(l)}</tspan>' for j, l in enumerate(fb))}</text>
 </svg>''')
@@ -322,12 +337,12 @@ head = ['You talk to the developer', 'who writes your code.']
 btn = 'BOOK A FREE CALL'
 bw = int(tw(btn, 13, 600, .025) + 48 + 22)
 write('callout', HEAD.format(w=W, h=H, a='Anolilab: you talk to the developer who writes your code. Web and AI products for startups and small teams. Book a free call.', css='') + frame(H, 'black', first_only=True) + f'''
-{eyebrow(40, 60, 'Work with me', fill=WHITE)}
-<text y="150" font-size="16" fill="#FFFFFF" fill-opacity=".7" class="in" style="animation-delay:.05s">{''.join(f'<tspan x="40" dy="{0 if j == 0 else 26}">{esc(l)}</tspan>' for j, l in enumerate(wrap('Anolilab is my one-person studio for web, app and AI development. Startups and small teams in Germany, mostly.', 16, 320)))}</text>
+{eyebrow(40, 60, 'Work with me', fill=ON_BLACK)}
+<text y="150" font-size="16" fill="{ON_BLACK}" fill-opacity=".7" class="in" style="animation-delay:.05s">{''.join(f'<tspan x="40" dy="{0 if j == 0 else 26}">{esc(l)}</tspan>' for j, l in enumerate(wrap('Anolilab is my one-person studio for web, app and AI development. Startups and small teams in Germany, mostly.', 16, 320)))}</text>
 <g class="in" style="animation-delay:.1s"><rect x="40" y="{H-88}" width="{bw}" height="48" fill="{LIME}"/>
-<text x="64" y="{H-59}" font-size="13" font-weight="600" letter-spacing=".33" fill="{INK}">{btn}</text>{arrow(40 + bw - 34, H-59, 10, INK)}</g>
-<text x="440" y="{H - 40 - 70}" font-size="64" font-weight="600" letter-spacing="-2.6" fill="{WHITE}" class="in">{head[0]}</text>
-<text x="440" y="{H - 40}" font-size="64" font-weight="600" letter-spacing="-2.6" fill="{WHITE}" class="in" style="animation-delay:.05s">{head[1]}</text>
+<text x="64" y="{H-59}" font-size="13" font-weight="600" letter-spacing=".33" fill="{ON_LIME}">{btn}</text>{arrow(40 + bw - 34, H-59, 10, ON_LIME)}</g>
+<text x="440" y="{H - 40 - 70}" font-size="64" font-weight="600" letter-spacing="-2.6" fill="{ON_BLACK}" class="in">{head[0]}</text>
+<text x="440" y="{H - 40}" font-size="64" font-weight="600" letter-spacing="-2.6" fill="{ON_BLACK}" class="in" style="animation-delay:.05s">{head[1]}</text>
 </svg>''')
 
 print('drawn', today, '| last year:', cal['totalContributions'], '| top month:', full[bk], '| stars:', {k: v['stargazerCount'] for k, v in stars.items()})
