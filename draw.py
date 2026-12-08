@@ -1,8 +1,8 @@
 # Draws the cards of the profile README into src/ in the anolilab.com style: ruled thirds, paper, white and black
 # bands, square edges, Onest 600 and one lime accent. Some cards are hand-made (hero, links, now, callout), the rest come
-# from live GitHub data (stats, heatmap, months, project stars).
+# from live GitHub data (stats, heatmap, months, project stars, recent activity, releases).
 # Run: GH_TOKEN=... python draw.py && python build.py (build.py embeds the font). A GitHub Action runs both.
-import datetime as dt, json, os, subprocess, urllib.request
+import datetime as dt, json, os, re, subprocess, urllib.request
 from collections import defaultdict
 from fontTools.ttLib import TTFont
 
@@ -133,7 +133,7 @@ months = defaultdict(int)
 for d, n in days: months[(d.year, d.month)] += n
 full = {k: v for k, v in months.items() if k != (today.year, today.month)}
 bk = max(full, key=full.get)
-stamp = f'Redrawn every night · {today.day} {today.strftime("%b %Y")}'
+stamp = f'Updated {today.day} {today.strftime("%b %Y")}'
 
 # ---- stats: one cell per third; the lead number on lime ----
 H = 330
@@ -228,6 +228,72 @@ for i, (key, repo, title, desc) in enumerate(PROJECTS):
 <g transform="translate(32,{H-41})"><path d="{STAR}" fill="{LIME}" stroke="{INK}" stroke-width="1.2" stroke-linejoin="round"/></g>
 <text x="58" y="{H-27}" font-size="15" font-weight="600" fill="{INK}">{fmt(n)} stars</text>
 <text x="{cw-32}" y="{H-27}" class="lb" fill="{MUTED}" text-anchor="end">{esc(repo.upper())}</text>
+</svg>''')
+
+# ---- recent activity and releases: the repos I pushed to last, and the newest release among the repos I work on ----
+repos = gql('''{ user(login:"%s"){
+  contributed: repositoriesContributedTo(first:50, privacy:PUBLIC, includeUserRepositories:true, orderBy:{field:PUSHED_AT, direction:DESC}, contributionTypes:[COMMIT, PULL_REQUEST]){
+    nodes{ nameWithOwner description pushedAt isFork latestRelease{ tagName publishedAt } } } } }''' % LOGIN)['user']['contributed']['nodes']
+repos = sorted((r for r in repos if not r['isFork'] and r['nameWithOwner'] != f'{LOGIN}/{LOGIN}'), key=lambda r: r['pushedAt'], reverse=True)
+when = lambda s: dt.datetime.fromisoformat(s.replace('Z', '+00:00')).date()
+def ago(d):
+    n = (today - d).days
+    if n < 1: return 'today'
+    if n < 30: return f'{n} day{"s" if n > 1 else ""} ago'
+    m = n // 30
+    return f'{m} month{"s" if m > 1 else ""} ago'
+
+def ellipsize(text, size, width, weight=400):
+    if tw(text, size, weight) <= width: return text
+    while text and tw(text + '…', size, weight) > width: text = text[:-1]
+    return text.rstrip(' ,.') + '…'
+
+def ruled_list(name, label, title, rows, alt, tone='white'):
+    """Eyebrow and title in the first column; one ruled row per item over the other two."""
+    out, y = '', 24
+    for i, (head, sub, side, hot) in enumerate(rows):
+        rule = f'<path d="M400 {y+.5}H{W}" stroke="{RULE[tone]}"/>' if i else ''
+        out += f'''<g class="in" style="animation-delay:{.05 + i*.04:.2f}s">{rule}
+<path d="M447 {y+24}h6l-5.2 16h-6z" fill="{LIME}"/>
+<text x="472" y="{y+38}" font-size="17" font-weight="600" fill="{INK}">{esc(head)}</text>
+<text x="{W-40}" y="{y+38}" font-size="14" fill="{MUTED}" text-anchor="end">{esc(side)}</text>
+<text x="472" y="{y+62}" font-size="15" fill="{MUTED}">{esc(sub)}</text></g>'''
+        y += 84
+    h = max(y + 24, 300)
+    tl = ''.join(f'<tspan x="40" dy="{0 if j == 0 else 44}">{esc(l)}</tspan>' for j, l in enumerate(wrap(title, 40, 320, 600)))
+    write(name, HEAD.format(w=W, h=h, a=alt, css='') + frame(h, tone, first_only=True) + f'''
+{eyebrow(40, 60, label)}
+<text y="120" font-size="40" font-weight="600" letter-spacing="-1.6" fill="{INK}" class="in">{tl}</text>
+<text x="40" y="{h-40}" font-size="14" fill="{MUTED}">{stamp}</text>
+{out}
+</svg>''')
+
+byrepo = gql('''{ user(login:"%s"){ contributionsCollection{ commitContributionsByRepository(maxRepositories:25){
+  repository{ nameWithOwner description isPrivate isFork } contributions(first:1, orderBy:{field:OCCURRED_AT, direction:DESC}){ nodes{ occurredAt } } } } } }''' % LOGIN)['user']['contributionsCollection']['commitContributionsByRepository']
+active = sorted(({**c['repository'], 'pushedAt': c['contributions']['nodes'][0]['occurredAt']} for c in byrepo
+                 if not c['repository']['isPrivate'] and not c['repository']['isFork'] and c['repository']['nameWithOwner'] != f'{LOGIN}/{LOGIN}'),
+                key=lambda r: r['pushedAt'], reverse=True)[:5]
+ruled_list('activity', 'Recent activity', 'Where I committed last',
+  [(r['nameWithOwner'], ellipsize(re.sub(r':[a-z0-9_+-]+:\s*', '', r['description'] or ''), 15, 680), ago(when(r['pushedAt'])), 0) for r in active],
+  'Recent activity: ' + '; '.join(f"{r['nameWithOwner']} ({ago(when(r['pushedAt']))})" for r in active) + '.')
+
+released = sorted((r for r in repos if r['latestRelease']), key=lambda r: r['latestRelease']['publishedAt'], reverse=True)[:5]
+ruled_list('releases', 'Releases', 'Latest releases I worked on',
+  [(r['nameWithOwner'], r['latestRelease']['tagName'], ago(when(r['latestRelease']['publishedAt'])), 0) for r in released],
+  'Latest releases: ' + '; '.join(f"{r['nameWithOwner']} {r['latestRelease']['tagName']} ({ago(when(r['latestRelease']['publishedAt']))})" for r in released) + '.',
+  tone='plain')
+
+# ---- sponsors: plain band, the ask in the title, the lime button and the feedback line in the first column ----
+H = 300
+btn = 'SPONSOR ON GITHUB'
+bw = int(tw(btn, 13, 600, .025) + 48 + 22)
+fb = wrap('Use one of my projects? Tell me what works and what doesn\'t. Open an issue, or mail d.bannert@anolilab.de.', 16, 640)
+write('sponsors', HEAD.format(w=W, h=H, a='Lunora, Visulima, packem and multi-semantic-release are free and maintained in my spare time. If your team ships with them, sponsoring me keeps them maintained. Feedback: open an issue, or mail d.bannert@anolilab.de.', css='') + frame(H, 'plain', first_only=True) + f'''
+{eyebrow(40, 60, 'Sponsors')}
+<g class="in" style="animation-delay:.1s"><rect x="40" y="{H-88}" width="{bw}" height="48" fill="{LIME}"/>
+<text x="64" y="{H-59}" font-size="13" font-weight="600" letter-spacing=".33" fill="{INK}">{btn}</text>{arrow(40 + bw - 34, H-59, 10, INK)}</g>
+<text y="70" font-size="30" font-weight="600" letter-spacing="-.9" fill="{INK}" class="in">{''.join(f'<tspan x="440" dy="{0 if j == 0 else 38}">{esc(l)}</tspan>' for j, l in enumerate(wrap('Lunora, Visulima, packem and multi-semantic-release are free and maintained in my spare time. If your team ships with them, sponsoring me keeps them maintained.', 30, 720, 600)))}</text>
+<text y="{H - 40 - 26 * (len(fb) - 1)}" font-size="16" fill="{MUTED}" class="in" style="animation-delay:.05s">{''.join(f'<tspan x="440" dy="{0 if j == 0 else 26}">{esc(l)}</tspan>' for j, l in enumerate(fb))}</text>
 </svg>''')
 
 # ---- now: what I'm on, as ruled rows over the second and third column ----

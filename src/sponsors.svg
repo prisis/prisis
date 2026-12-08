@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Lunora, Visulima, packem and multi-semantic-release are free and maintained in my spare time. If your team ships with them, sponsoring me keeps them maintained. Feedback: open an issue, or mail d.bannert@anolilab.de.">
+<style>
+/*FONTS*/
+text{font-family:'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.lb{font-size:14px;font-weight:600;letter-spacing:.35px}
+.in{animation:in .3s cubic-bezier(.2,0,0,1) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="300" fill="#F5F5F5"/><rect x=".5" y=".5" width="1199" height="299" fill="none" stroke="#DDDDDD"/><path d="M400.5 0V300" stroke="#DDDDDD"/>
+<g class="in "><path d="M45.2 45h6l-5.2 16h-6z" fill="#DFFF1B"/><path d="M55.2 45h6l-5.2 16h-6z" fill="#DFFF1B"/><path d="M65.2 45h6l-5.2 16h-6z" fill="#DFFF1B" opacity="0.5"/><text x="80" y="60" class="lb" fill="#0A0A0A">[ SPONSORS ]</text></g>
+<g class="in" style="animation-delay:.1s"><rect x="40" y="212" width="217" height="48" fill="#DFFF1B"/>
+<text x="64" y="241" font-size="13" font-weight="600" letter-spacing=".33" fill="#0A0A0A">SPONSOR ON GITHUB</text><path d="M223 241L233 231M226.0 231H233V234.0" stroke="#0A0A0A" stroke-width="1.6" fill="none" stroke-linecap="square"/></g>
+<text y="70" font-size="30" font-weight="600" letter-spacing="-.9" fill="#0A0A0A" class="in"><tspan x="440" dy="0">Lunora, Visulima, packem and</tspan><tspan x="440" dy="38">multi-semantic-release are free and maintained in</tspan><tspan x="440" dy="38">my spare time. If your team ships with them,</tspan><tspan x="440" dy="38">sponsoring me keeps them maintained.</tspan></text>
+<text y="234" font-size="16" fill="#525252" class="in" style="animation-delay:.05s"><tspan x="440" dy="0">Use one of my projects? Tell me what works and what doesn't. Open an issue, or mail</tspan><tspan x="440" dy="26">d.bannert@anolilab.de.</tspan></text>
+</svg>

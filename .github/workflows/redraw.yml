@@ -1,9 +1,9 @@
-name: "Update README"
+name: "Redraw profile cards"
 
 on:
   push:
     branches: ["main"]
-    paths-ignore: ["img/**", "src/**", "README.md"]
+    paths-ignore: ["img/**", "src/**"]
   schedule:
     - cron: "0 */1 * * *"
   workflow_dispatch:
@@ -30,18 +30,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PERSONAL_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
 
-      - uses: "muesli/readme-scribe@d2f6ab32d6b9f5b59941fe782d6c7e6499a37fe4"
-        env:
-          GITHUB_TOKEN: ${{ secrets.PERSONAL_GITHUB_TOKEN }}
-        with:
-          template: "templates/README.md.tpl"
-          writeTo: "README.md"
 
       - uses: "stefanzweifel/git-auto-commit-action@v5"
         with:
-          commit_message: "Update generated README"
+          commit_message: "Redraw profile cards"
           branch: "main"
-          file_pattern: "README.md img/*.svg src/*.svg"
-          commit_user_name: "readme-scribe 🤖"
-          commit_user_email: "actions@github.com"
-          commit_author: "readme-scribe 🤖 <actions@github.com>"
+          file_pattern: "img/*.svg src/*.svg"
+          commit_user_name: "github-actions[bot]"
+          commit_user_email: "41898282+github-actions[bot]@users.noreply.github.com"
+          commit_author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
