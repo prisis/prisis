@@ -22,19 +22,19 @@ text{font-family:'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 <text x="366.4" y="257.9" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">1,302</text>
 <text x="366.4" y="368" font-size="14" fill="#525252" text-anchor="middle">Apr</text><rect x="421.2" y="251.2" width="77" height="88.8" fill="#0A0A0A" class="bar" style="animation-delay:0.17s"/>
 <text x="459.7" y="239.2" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">1,649</text>
-<text x="459.7" y="368" font-size="14" fill="#525252" text-anchor="middle">May</text><rect x="514.5" y="192.5" width="77" height="147.5" fill="#0A0A0A" class="bar" style="animation-delay:0.20s"/>
-<text x="553.0" y="180.5" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">2,738</text>
+<text x="459.7" y="368" font-size="14" fill="#525252" text-anchor="middle">May</text><rect x="514.5" y="192.6" width="77" height="147.4" fill="#0A0A0A" class="bar" style="animation-delay:0.20s"/>
+<text x="553.0" y="180.6" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">2,737</text>
 <text x="553.0" y="368" font-size="14" fill="#525252" text-anchor="middle">Jun</text><rect x="607.8" y="301.1" width="77" height="38.9" fill="#0A0A0A" class="bar" style="animation-delay:0.23s"/>
 <text x="646.3" y="289.1" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">723</text>
 <text x="646.3" y="368" font-size="14" fill="#525252" text-anchor="middle">Jul</text><rect x="701.1" y="278.7" width="77" height="61.3" fill="#0A0A0A" class="bar" style="animation-delay:0.26s"/>
 <text x="739.6" y="266.7" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">1,138</text>
 <text x="739.6" y="368" font-size="14" fill="#525252" text-anchor="middle">Aug</text><rect x="794.4" y="288.5" width="77" height="51.5" fill="#0A0A0A" class="bar" style="animation-delay:0.29s"/>
 <text x="832.9" y="276.5" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">957</text>
-<text x="832.9" y="368" font-size="14" fill="#525252" text-anchor="middle">Sep</text><rect x="887.7" y="215.2" width="77" height="124.8" fill="#0A0A0A" class="bar" style="animation-delay:0.32s"/>
-<text x="926.2" y="203.2" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">2,317</text>
+<text x="832.9" y="368" font-size="14" fill="#525252" text-anchor="middle">Sep</text><rect x="887.7" y="215.3" width="77" height="124.7" fill="#0A0A0A" class="bar" style="animation-delay:0.32s"/>
+<text x="926.2" y="203.3" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">2,315</text>
 <text x="926.2" y="368" font-size="14" fill="#525252" text-anchor="middle">Oct</text><rect x="981.0" y="160.0" width="77" height="180.0" fill="#DFFF1B" class="bar" style="animation-delay:0.35s"/>
 <text x="1019.5" y="148.0" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">3,342</text>
-<text x="1019.5" y="368" font-size="14" fill="#525252" text-anchor="middle">Nov</text><rect x="1074.3" y="297.5" width="77" height="42.5" fill="#0A0A0A" class="bar" style="animation-delay:0.38s"/>
-<text x="1112.8" y="285.5" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">790</text>
+<text x="1019.5" y="368" font-size="14" fill="#525252" text-anchor="middle">Nov</text><rect x="1074.3" y="297.3" width="77" height="42.7" fill="#0A0A0A" class="bar" style="animation-delay:0.38s"/>
+<text x="1112.8" y="285.3" font-size="15" font-weight="600" fill="#0A0A0A" text-anchor="middle">792</text>
 <text x="1112.8" y="368" font-size="14" fill="#525252" text-anchor="middle">Dec</text><text x="1112.8" y="388" font-size="12" fill="#525252" text-anchor="middle">so far</text>
 </svg>
