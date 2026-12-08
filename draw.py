@@ -54,7 +54,8 @@ def mark(x, y, h=16):
     lean, out = h * 0.325, ''
     for i, op in enumerate((1, 1, .5)):
         bx = x + i * 10
-        out += f'<path d="M{bx+lean:.1f} {y-h}h6l{-lean:.1f} {h}h-6z" fill="{LIME}"{f" opacity={chr(34)}{op}{chr(34)}" if op < 1 else ""}/>'
+        fade = f' opacity="{op}"' if op < 1 else ''
+        out += f'<path d="M{bx+lean:.1f} {y-h}h6l{-lean:.1f} {h}h-6z" fill="{LIME}"{fade}/>'
     return out
 
 def eyebrow(x, y, label, fill=INK, cls=''):
@@ -88,7 +89,7 @@ def band(seed):
             if dist <= edge:
                 x, y = i * 30 + row * 26, row * 70 - 20 + 52
                 paths[(tone, dist > 3)] += f'M{x+17} {y-52}h10l-17 52h-10z'
-    return ''.join(f'<path d="{d}" fill="{INK if t == "ink" else LIME}"{" opacity=" + chr(34) + ".45" + chr(34) if f else ""}/>' for (t, f), d in paths.items())
+    return ''.join(f'<path d="{d}" fill="{INK if t == "ink" else LIME}"' + (' opacity=".45"' if f else '') + '/>' for (t, f), d in paths.items())
 
 # ---- hero: white band, eyebrow and intro in the first column, the title over the other two ----
 H = 480
@@ -143,7 +144,6 @@ tiles = [(fmt(cal['totalContributions']), 'contributions in the last year', 1),
          (fmt(bd_n), f'on my busiest day, {bd_day.day} {bd_day.strftime("%b %Y")}', 0)]
 ts = ''
 for i, (big, small, hot) in enumerate(tiles):
-    x = i * 400 + (1 if i == 0 else 0)
     ts += f'''<g class="in" style="animation-delay:{.05 + i*.05:.2f}s"><rect x="{i*400 + 1}" y="104" width="{399 if i < 2 else 398}" height="{H-105}" fill="{LIME if hot else WHITE}"/>
 <text x="{i*400 + 40}" y="232" font-size="88" font-weight="600" letter-spacing="-3.5" fill="{INK}">{big}</text>
 <text x="{i*400 + 40}" y="{H-40}" font-size="16" fill="{INK if hot else MUTED}">{esc(small)}</text></g>'''
@@ -177,7 +177,7 @@ for ci, w_ in enumerate(last):
         cells.append(f'<rect x="{x:.1f}" y="{y}" width="{C_}" height="{C_}" fill="{bg}"/>' + (f'<text x="{x + C_/2:.1f}" y="{y + 25}" font-size="{12 if n < 100 else 11}" font-weight="600" fill="{fg}" text-anchor="middle">{n}</text>' if n else ''))
 six = sum(n for w_ in last for _, n in w_)
 H = 168 + 7 * P_ + 64
-legend = ''.join(f'<rect x="{W - 40 - 44 - 5*22 + k*22}" y="{H-46}" width="16" height="16" fill="{c}"{" stroke=" + chr(34) + RULE["white"] + chr(34) if k == 0 else ""}/>' for k, c in enumerate([PAPER] + [s[0] for s in SHADES]))
+legend = ''.join(f'<rect x="{W - 40 - 44 - 5*22 + k*22}" y="{H-46}" width="16" height="16" fill="{c}"' + (f' stroke="{RULE["white"]}"' if k == 0 else '') + '/>' for k, c in enumerate([PAPER] + [s[0] for s in SHADES]))
 write('heatmap', HEAD.format(w=W, h=H, a=f'{fmt(six)} contributions in the last 6 months, shown per day.', css='') + frame(H, 'white', thirds=False) + f'''
 {eyebrow(40, 60, 'Last 6 months')}
 <text x="40" y="112" font-size="40" font-weight="600" letter-spacing="-1.6" fill="{INK}" class="in" style="animation-delay:.05s">{fmt(six)} contributions</text>
