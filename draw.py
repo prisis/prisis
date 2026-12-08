@@ -297,10 +297,12 @@ write('sponsors', HEAD.format(w=W, h=H, a='Lunora, Visulima, packem and multi-se
 </svg>''')
 
 # ---- now: what I'm on, as ruled rows over the second and third column ----
-NOW = ['Building Lunora, a type-safe, real-time backend on Cloudflare',
-       'Keeping Visulima and packem fast and up to date',
-       'Releasing monorepos with multi-semantic-release',
-       'Shipping web and AI products for startups at Anolilab']
+NOW = ['Lunora, a type-safe, real-time backend on your own Cloudflare account',
+       'Visulima, 60+ TypeScript packages for Node.js',
+       'vis, Rust-backed tooling: task runner, MCP server, secret scanner, terminal UI',
+       'Neore, an AI chat app on React, TanStack Start and Lunora',
+       'Lanthari, website checks with history and alerts',
+       'Web and AI products for startups at Anolilab']
 rows, y = '', 104
 for i, t in enumerate(NOW):
     rows += f'''<g class="in" style="animation-delay:{.05 + i*.05:.2f}s"><path d="M400 {y+.5}H{W}" stroke="{RULE['white']}"/>
@@ -309,8 +311,8 @@ for i, t in enumerate(NOW):
 H = y + 40
 write('now', HEAD.format(w=W, h=H, a='Now: ' + '. '.join(NOW) + '.', css='') + frame(H, 'white', first_only=True) + f'''
 {eyebrow(40, 60, 'Now')}
-<text x="440" y="70" font-size="40" font-weight="600" letter-spacing="-1.6" fill="{INK}" class="in">What I'm working on</text>
-<text x="40" y="{H-40}" font-size="14" fill="{MUTED}">Open source, maintained in my spare time</text>
+<text x="440" y="70" font-size="40" font-weight="600" letter-spacing="-1.6" fill="{INK}" class="in">What I'm building</text>
+<text x="40" y="{H-40}" font-size="14" fill="{MUTED}">Open source and client work</text>
 {rows}
 </svg>''')
 
