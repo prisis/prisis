@@ -35,6 +35,6 @@ text{font-family:'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
 <text x="926.2" y="368" font-size="14" fill="#A3A3A3" text-anchor="middle">Oct</text><rect x="981.0" y="160.0" width="77" height="180.0" fill="#DFFF1B" class="bar" style="animation-delay:0.35s"/>
 <text x="1019.5" y="148.0" font-size="15" font-weight="600" fill="#F5F5F5" text-anchor="middle">3,322</text>
 <text x="1019.5" y="368" font-size="14" fill="#A3A3A3" text-anchor="middle">Nov</text><rect x="1074.3" y="295.1" width="77" height="44.9" fill="#F5F5F5" class="bar" style="animation-delay:0.38s"/>
-<text x="1112.8" y="283.1" font-size="15" font-weight="600" fill="#F5F5F5" text-anchor="middle">828</text>
+<text x="1112.8" y="283.1" font-size="15" font-weight="600" fill="#F5F5F5" text-anchor="middle">829</text>
 <text x="1112.8" y="368" font-size="14" fill="#A3A3A3" text-anchor="middle">Dec</text><text x="1112.8" y="388" font-size="12" fill="#A3A3A3" text-anchor="middle">so far</text>
 </svg>
