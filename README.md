@@ -8,9 +8,9 @@
   <a href="https://github.com/sponsors/prisis"><picture><source media="(prefers-color-scheme: dark)" srcset="img/btn-sponsor-dark.svg"><img src="img/btn-sponsor.svg" height="40" alt="Sponsor me on GitHub"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/stats-dark.svg"><img src="img/stats.svg" width="100%" alt="On GitHub: 14,224 contributions in the last year, 3,381 in my busiest month, 329 on my busiest day."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/stats-dark.svg"><img src="img/stats.svg" width="100%" alt="On GitHub: 14,237 contributions in the last year, 3,381 in my busiest month, 329 on my busiest day."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/heatmap-dark.svg"><img src="img/heatmap.svg" width="100%" alt="10,443 contributions in the last 6 months, shown per day."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/heatmap-dark.svg"><img src="img/heatmap.svg" width="100%" alt="10,456 contributions in the last 6 months, shown per day."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="img/months-dark.svg"><img src="img/months.svg" width="100%" alt="Contributions per month over the last 12 months, from 62 to 3,381."></picture>
 
@@ -20,7 +20,7 @@
 
 <a href="https://github.com/prisis?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/activity-dark.svg"><img src="img/activity.svg" width="100%" alt="Recent activity: anolilab/lunora (today); anolilab/neore (today); visulima/visulima (1 day ago); visulima/packem (1 day ago); anolilab/skills (1 day ago)."></picture></a>
 
-<a href="https://github.com/prisis?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/releases-dark.svg"><img src="img/releases.svg" width="100%" alt="Latest releases: renovatebot/renovate 45.43.9 (today); visulima/visulima @visulima/email-verifier@1.0.100 (today); anolilab/semantic-release @anolilab/multi-semantic-release@4.6.7 (today); anolilab/skills writing-social-posts@1.1.0 (1 day ago); anolilab/renovate-config v27.0.2 (4 days ago)."></picture></a>
+<a href="https://github.com/prisis?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/releases-dark.svg"><img src="img/releases.svg" width="100%" alt="Latest releases: renovatebot/renovate 45.44.0 (today); visulima/visulima @visulima/email-verifier@1.0.100 (today); anolilab/semantic-release @anolilab/multi-semantic-release@4.6.7 (today); anolilab/skills writing-social-posts@1.1.0 (1 day ago); anolilab/renovate-config v27.0.2 (4 days ago)."></picture></a>
 
 <p><a href="https://github.com/anolilab/lunora"><picture><source media="(prefers-color-scheme: dark)" srcset="img/project-lunora-dark.svg"><img src="img/project-lunora.svg" width="33.33%" alt="Lunora: Type-safe, real-time backend on your own Cloudflare account: Workers, Durable Objects, D1, R2. 311 stars on GitHub."></picture></a><a href="https://github.com/visulima/visulima"><picture><source media="(prefers-color-scheme: dark)" srcset="img/project-visulima-dark.svg"><img src="img/project-visulima.svg" width="33.33%" alt="Visulima: 60+ TypeScript packages for Node.js, incl. packem (bundler) and vis-mcp (MCP server for coding agents). 62 stars on GitHub."></picture></a><a href="https://github.com/anolilab/semantic-release"><picture><source media="(prefers-color-scheme: dark)" srcset="img/project-msr-dark.svg"><img src="img/project-msr.svg" width="33.33%" alt="multi-semantic-release: semantic-release for monorepos. One command versions and publishes every package that changed. 57 stars on GitHub."></picture></a></p>
 
