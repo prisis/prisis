@@ -8,9 +8,9 @@
   <a href="https://github.com/sponsors/prisis"><picture><source media="(prefers-color-scheme: dark)" srcset="img/btn-sponsor-dark.svg"><img src="img/btn-sponsor.svg" height="40" alt="Sponsor me on GitHub"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/stats-dark.svg"><img src="img/stats.svg" width="100%" alt="On GitHub: 16,958 contributions in the last year, 3,690 in my busiest month, 403 on my busiest day."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/stats-dark.svg"><img src="img/stats.svg" width="100%" alt="On GitHub: 16,990 contributions in the last year, 3,690 in my busiest month, 403 on my busiest day."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/heatmap-dark.svg"><img src="img/heatmap.svg" width="100%" alt="12,891 contributions in the last 6 months, shown per day."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/heatmap-dark.svg"><img src="img/heatmap.svg" width="100%" alt="12,923 contributions in the last 6 months, shown per day."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="img/months-dark.svg"><img src="img/months.svg" width="100%" alt="Contributions per month over the last 12 months, from 62 to 3,690."></picture>
 
@@ -18,9 +18,9 @@
 
 <a href="https://anolilab.com/contact"><picture><source media="(prefers-color-scheme: dark)" srcset="img/callout-dark.svg"><img src="img/callout.svg" width="100%" alt="Work with me at Anolilab: you talk to the developer who writes your code. Web and AI products for startups and small teams. Book a free call."></picture></a>
 
-<a href="https://github.com/prisis?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/activity-dark.svg"><img src="img/activity.svg" width="100%" alt="Recent activity: visulima/vis (today); anolilab/neore (today); visulima/packem (today); anolilab/monorepo-template (today); anolilab/ai-models (today)."></picture></a>
+<a href="https://github.com/prisis?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/activity-dark.svg"><img src="img/activity.svg" width="100%" alt="Recent activity: anolilab/lunora (today); visulima/vis (today); anolilab/neore (today); visulima/packem (today); anolilab/monorepo-template (today)."></picture></a>
 
-<a href="https://github.com/prisis?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/releases-dark.svg"><img src="img/releases.svg" width="100%" alt="Latest releases: renovatebot/renovate 45.49.4 (today); visulima/visulima @visulima/email-verifier@1.0.104 (1 day ago); anolilab/semantic-release @anolilab/multi-semantic-release@4.6.8 (1 day ago); anolilab/workflows v26.1.1 (1 day ago); anolilab/skills ui@0.4.0 (1 day ago)."></picture></a>
+<a href="https://github.com/prisis?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/releases-dark.svg"><img src="img/releases.svg" width="100%" alt="Latest releases: renovatebot/renovate 45.49.6 (today); visulima/visulima @visulima/email-verifier@1.0.105 (today); visulima/vis @visulima/secret-scanner@2.1.1 (today); anolilab/semantic-release @anolilab/multi-semantic-release@4.6.8 (1 day ago); anolilab/workflows v26.1.1 (1 day ago)."></picture></a>
 
 <p><a href="https://github.com/anolilab/lunora"><picture><source media="(prefers-color-scheme: dark)" srcset="img/project-lunora-dark.svg"><img src="img/project-lunora.svg" width="33.33%" alt="Lunora: Type-safe, real-time backend on your own Cloudflare account: Workers, Durable Objects, D1, R2. 312 stars on GitHub."></picture></a><a href="https://github.com/visulima/visulima"><picture><source media="(prefers-color-scheme: dark)" srcset="img/project-visulima-dark.svg"><img src="img/project-visulima.svg" width="33.33%" alt="Visulima: 60+ TypeScript packages for Node.js, incl. packem (bundler) and vis-mcp (MCP server for coding agents). 62 stars on GitHub."></picture></a><a href="https://github.com/anolilab/semantic-release"><picture><source media="(prefers-color-scheme: dark)" srcset="img/project-msr-dark.svg"><img src="img/project-msr.svg" width="33.33%" alt="multi-semantic-release: semantic-release for monorepos. One command versions and publishes every package that changed. 57 stars on GitHub."></picture></a></p>
 
