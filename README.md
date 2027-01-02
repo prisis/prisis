@@ -8,17 +8,17 @@
   <a href="https://github.com/sponsors/prisis"><picture><source media="(prefers-color-scheme: dark)" srcset="img/btn-sponsor-dark.svg"><img src="img/btn-sponsor.svg" height="40" alt="Sponsor me on GitHub"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/stats-dark.svg"><img src="img/stats.svg" width="100%" alt="On GitHub: 26,721 contributions in the last year, 5,786 in my busiest month, 706 on my busiest day."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/stats-dark.svg"><img src="img/stats.svg" width="100%" alt="On GitHub: 35,368 contributions in the last year, 6,056 in my busiest month, 1,082 on my busiest day."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/heatmap-dark.svg"><img src="img/heatmap.svg" width="100%" alt="14,956 contributions in the last 6 months, shown per day."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/heatmap-dark.svg"><img src="img/heatmap.svg" width="100%" alt="15,959 contributions in the last 6 months, shown per day."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/months-dark.svg"><img src="img/months.svg" width="100%" alt="Contributions per month over the last 12 months, from 167 to 5,786."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/months-dark.svg"><img src="img/months.svg" width="100%" alt="Contributions per month over the last 12 months, from 272 to 6,056."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="img/now-dark.svg"><img src="img/now.svg" width="100%" alt="Now: Lunora, a type-safe, real-time backend on your own Cloudflare account. Visulima, 60+ TypeScript packages for Node.js. vis, Rust-backed tooling: task runner, MCP server, secret scanner, terminal UI. Neore, an AI chat app on React, TanStack Start and Lunora. Lanthari, website checks with history and alerts. Web and AI products for startups at Anolilab."></picture>
 
 <a href="https://anolilab.com/contact"><picture><source media="(prefers-color-scheme: dark)" srcset="img/callout-dark.svg"><img src="img/callout.svg" width="100%" alt="Work with me at Anolilab: you talk to the developer who writes your code. Web and AI products for startups and small teams. Book a free call."></picture></a>
 
-<a href="https://github.com/prisis?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/activity-dark.svg"><img src="img/activity.svg" width="100%" alt="Recent activity: anolilab/lunora (1 day ago); anolilab/neore (1 day ago); anolilab/plainstatus (3 days ago); anolilab/semantic-release (4 days ago); anolilab/skills (4 days ago)."></picture></a>
+<a href="https://github.com/prisis?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/activity-dark.svg"><img src="img/activity.svg" width="100%" alt="Recent activity: anolilab/lunora (today); anolilab/neore (today); anolilab/semantic-release (4 days ago); anolilab/skills (4 days ago); visulima/visulima (5 days ago)."></picture></a>
 
 <a href="https://github.com/prisis?tab=repositories&amp;sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="img/releases-dark.svg"><img src="img/releases.svg" width="100%" alt="Latest releases: renovatebot/renovate 45.61.0 (1 day ago); anolilab/workflows v26.1.4 (2 days ago); visulima/visulima @visulima/email-verifier@1.0.113 (3 days ago); anolilab/lanthari v0.0.1 (3 days ago); anolilab/plainstatus v0.4.3 (3 days ago)."></picture></a>
 
